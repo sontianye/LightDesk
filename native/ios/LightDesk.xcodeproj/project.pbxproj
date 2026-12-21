@@ -8,16 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		03632DE7C33F7082C61118FD /* Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A84E6F6732E04B5D1B4F3C1 /* Display.swift */; };
-		0DBA53B583635258B13E21A1 /* Icon180.png in Resources */ = {isa = PBXBuildFile; fileRef = B4DAF6E8896611E844280452 /* Icon180.png */; };
-		1340290D8074E311C43ED86C /* Icon152.png in Resources */ = {isa = PBXBuildFile; fileRef = 87EB11E30751D38009179266 /* Icon152.png */; };
-		2654164FDA7C10620005BC9B /* Icon120.png in Resources */ = {isa = PBXBuildFile; fileRef = FF95AACC43D8F4A95C56D0E6 /* Icon120.png */; };
+		2654164FDA7C10620005BC9B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF95AACC43D8F4A95C56D0E6 /* Assets.xcassets */; };
+		1340290D8074E311C43ED86C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 87EB11E30751D38009179266 /* PrivacyInfo.xcprivacy */; };
 		3E2DFB724C22136789A872F3 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9114C44B17C9D1948C2A4E7A /* App.swift */; };
 		68BDF19C42B7B503B44DF93C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B19AB8B1F619D55103DAA3D4 /* Foundation.framework */; };
 		95B759B80E6519492F44021F /* Still.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD39D6527450F1A63A97BCF /* Still.swift */; };
 		9E6D9A7AA52E6C4503E8A7BD /* Connection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9755FEE060FE09B48872376 /* Connection.swift */; };
 		B78BB975BE5BEB6B372DBD44 /* TouchSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */; };
 		BEF87E18087FEC86214E7A13 /* Scroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8A2C408968A02BA8A49A9B /* Scroll.swift */; };
-		DAC8090E2F1CF32F24293450 /* Icon167.png in Resources */ = {isa = PBXBuildFile; fileRef = FD328BDFE29ED9560A4E6C55 /* Icon167.png */; };
 		F0FD075AEBB477BC6F7B6FA3 /* Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8459D7332BA0C0C196792D4B /* Decoder.swift */; };
 /* End PBXBuildFile section */
 
@@ -28,15 +26,13 @@
 		5DD39D6527450F1A63A97BCF /* Still.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Still.swift; sourceTree = "<group>"; };
 		8459D7332BA0C0C196792D4B /* Decoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Decoder.swift; sourceTree = "<group>"; };
 		87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TouchSurface.swift; sourceTree = "<group>"; };
-		87EB11E30751D38009179266 /* Icon152.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon152.png; sourceTree = "<group>"; };
 		9114C44B17C9D1948C2A4E7A /* App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
-		B19AB8B1F619D55103DAA3D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		B4DAF6E8896611E844280452 /* Icon180.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon180.png; sourceTree = "<group>"; };
+		B19AB8B1F619D55103DAA3D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		C9755FEE060FE09B48872376 /* Connection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Connection.swift; sourceTree = "<group>"; };
 		E3E6DAF8730119C0D222688D /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F7DAEB5EC64B765536C2566D /* LightDesk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LightDesk.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		FD328BDFE29ED9560A4E6C55 /* Icon167.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon167.png; sourceTree = "<group>"; };
-		FF95AACC43D8F4A95C56D0E6 /* Icon120.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon120.png; sourceTree = "<group>"; };
+		FF95AACC43D8F4A95C56D0E6 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		87EB11E30751D38009179266 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,10 +85,8 @@
 				05AB82886A3C49835050D3CB /* Apple */,
 				9114C44B17C9D1948C2A4E7A /* App.swift */,
 				87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */,
-				FF95AACC43D8F4A95C56D0E6 /* Icon120.png */,
-				87EB11E30751D38009179266 /* Icon152.png */,
-				FD328BDFE29ED9560A4E6C55 /* Icon167.png */,
-				B4DAF6E8896611E844280452 /* Icon180.png */,
+				FF95AACC43D8F4A95C56D0E6 /* Assets.xcassets */,
+				87EB11E30751D38009179266 /* PrivacyInfo.xcprivacy */,
 				E3E6DAF8730119C0D222688D /* Info.plist */,
 			);
 			sourceTree = "<group>";
@@ -159,10 +153,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2654164FDA7C10620005BC9B /* Icon120.png in Resources */,
-				1340290D8074E311C43ED86C /* Icon152.png in Resources */,
-				DAC8090E2F1CF32F24293450 /* Icon167.png in Resources */,
-				0DBA53B583635258B13E21A1 /* Icon180.png in Resources */,
+				2654164FDA7C10620005BC9B /* Assets.xcassets in Resources */,
+				1340290D8074E311C43ED86C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,10 +182,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你选择的同一网络内的 LightDesk 主机。";
@@ -232,10 +223,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你选择的同一网络内的 LightDesk 主机。";

@@ -48,3 +48,17 @@ jobs:
           make scroll-test
           swiftc -typecheck tests/TextInputTest.swift native/mac/Surface.swift native/mac/TextSheet.swift
           make mac
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      RUSTUP_TOOLCHAIN: "1.93.1"
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Archive for iPhone and iPad without signing credentials
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target aarch64-apple-ios
+          bash scripts/testflight.sh check

@@ -17,3 +17,10 @@ SSHHosts.plist
 xcuserdata/
 DerivedData/
 node_modules/
+*.p8
+*.pfx
+*.cer
+*.provisionprofile
+*.xcarchive/
+*.ipa
+*.dmg

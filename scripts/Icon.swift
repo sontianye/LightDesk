@@ -4,13 +4,13 @@ import AppKit
 let dir = URL(fileURLWithPath: CommandLine.arguments[1])
 try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 let mobile = CommandLine.arguments.contains("--ios")
-for side in mobile ? [120, 180, 152, 167] : [16, 32, 128, 256, 512] {
+for side in mobile ? [1024] : [16, 32, 128, 256, 512] {
     for scale in mobile ? [1] : [1, 2] {
         let pixels = side * scale
         let bitmap = NSBitmapImageRep(
             bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels,
-            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+            bitsPerSample: 8, samplesPerPixel: mobile ? 3 : 4, hasAlpha: !mobile, isPlanar: false,
+            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 32)!
         let ctx = NSGraphicsContext(bitmapImageRep: bitmap)!
         NSGraphicsContext.current = ctx
         ctx.cgContext.scaleBy(x: CGFloat(pixels) / 40, y: CGFloat(pixels) / 40)

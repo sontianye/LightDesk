@@ -11,7 +11,9 @@ import zipfile
 
 DIST = Path("dist")
 APP = DIST / "LightDesk.app"
-IOS = ["native/ios/*.swift", "native/ios/Icon*.png", "native/ios/Info.plist",
+IOS = ["native/ios/*.swift", "native/ios/Icon*.png", "native/ios/Info.plist", "native/ios/PrivacyInfo.xcprivacy",
+       "native/ios/Assets.xcassets/Contents.json", "native/ios/Assets.xcassets/AppIcon.appiconset/Contents.json",
+       "native/ios/Assets.xcassets/AppIcon.appiconset/Icon1024.png",
        "native/ios/LightDesk.xcodeproj/project.pbxproj", "native/apple/*.swift", "native/apple/Bridge.h"]
 SOURCE = IOS + [
     ".github/workflows/*.yml", ".github/ISSUE_TEMPLATE/*.yml", ".github/PULL_REQUEST_TEMPLATE.md",
@@ -21,7 +23,7 @@ SOURCE = IOS + [
     "native/*.py", "native/mac/*.swift", "native/mac/Info.plist", "native/windows/*.cpp",
     "native/windows/*.h", "native/android/*.c", "native/android/*.java", "native/android/AndroidManifest.xml",
     "tests/*.swift", "tests/*.py", "tests/*.cjs", "scripts/*.py", "scripts/*.sh", "scripts/Icon.swift",
-    "scripts/*.nsi",
+    "scripts/*.nsi", "scripts/*.ps1",
     "docs/guide.md", "docs/validation*.md", "docs/benchmarks.md", "docs/release.md", "docs/launch.md",
     "docs/dependencies.md", "docs/*-v[0-9]*.jsonl", "docs/playback.jsonl", "docs/run-*.csv", "docs/CodecProbe.swift",
     "docs/desktop.png", "docs/direct.png", "docs/phone.png", "docs/mobile-*.png", "docs/press/*.svg",
