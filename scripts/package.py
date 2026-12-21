@@ -24,7 +24,7 @@ SOURCE = IOS + [
     "docs/guide.md", "docs/validation*.md", "docs/benchmarks.md", "docs/release.md", "docs/launch.md",
     "docs/dependencies.md", "docs/*-v[0-9]*.jsonl", "docs/playback.jsonl", "docs/run-*.csv", "docs/CodecProbe.swift",
     "docs/desktop.png", "docs/direct.png", "docs/phone.png", "docs/mobile-*.png", "docs/press/*.svg",
-    "docs/press/multi-window.gif",
+    "docs/press/ssh-desktop.gif",
 ]
 PRIVATE = re.compile(
     rb"/(?:Users|home)/[\w.-]+/|-----BEGIN [A-Z ]*PRIVATE KEY-----"

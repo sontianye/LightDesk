@@ -1,45 +1,61 @@
 # LightDesk 发布素材
 
-[中文封面](press/lightdesk-zh.svg) · [English cover](press/lightdesk-en.svg) · [数据出处](validation-0.4.1.md)
-
 [项目主页](https://github.com/sontianye/LightDesk) · [下载源码 ZIP](https://github.com/sontianye/LightDesk/archive/refs/heads/main.zip) · [English](../README.en.md)
 
-两张图均为 1280 × 640 的操作示意图，主机名与编辑器内容均为虚构。
+[中文封面](press/lightdesk-zh.svg) · [English cover](press/lightdesk-en.svg) · [测试方法和原始数据](validation-0.4.1.md)
 
 ## 仓库简介
 
-中文　给开发者的轻量原生远程桌面。Mac 多窗口同时连接多台机器，支持 WebRTC 直连和已有 SSH 配置。
+中文　用 Mac 上现有的 SSH 配置打开 Ubuntu 桌面。沿用主机别名、密钥和跳板机，在原生窗口里操作远程应用。Apple 芯片版应用的精简压缩包约 0.98 MiB。
 
-English　A small native remote desktop for developers. Open multiple sessions on macOS, pair over WebRTC or connect to Ubuntu through existing SSH aliases.
+English　Open your Ubuntu desktop from a native Mac window using the same SSH aliases, keys and jump hosts you use in Terminal. The Apple Silicon app compresses to 0.98 MiB.
 
-Topics　`remote-desktop` `rust` `swift` `macos` `ubuntu` `webrtc` `ssh` `videotoolbox`
+Topics　`remote-desktop` `ssh` `macos` `ubuntu` `rust` `swift` `videotoolbox` `webrtc`
 
 ## V2EX / 技术社区
 
-**我做了一个原生远程桌面，让一台 Mac 同时连两台 Ubuntu**
+**我把 Ubuntu 桌面接到了 Mac 现有的 SSH 配置上，应用压缩后不到 1 MiB**
 
-在家写代码，我经常得在两台机器之间切换。一边要看编辑器，另一边要盯着构建日志。切过去再切回来时，上一行刚好滚出了屏幕。
+平时在 Mac 上敲一句 `ssh dev` 就能进开发机。偏偏有些问题得亲眼看一眼。比如办公室那台 Ubuntu 上的 Chrome 还开着，刚才复现的页面错位，回家后想接着调。
 
-所以我给 LightDesk 做了多窗口。按 ⌘N 选第二台机器，两边各设画质。测试跑完了，⌘W 关掉那一个，编辑器还在。用 Ubuntu 写中文时，也能在 Mac 上先选好词再发送。
+我做了 [LightDesk](https://github.com/sontianye/LightDesk)。把 `dev` 配成一个主机按钮，点一下，就能在 Mac 原生窗口里接着用 Ubuntu 上已经打开的浏览器、编辑器和终端。
 
-另一个让我花时间的地方是滚动。假如屏幕上的代码只是整体往上移动了一点，上一帧的大部分像素还可以用。LightDesk 会核对保留区域，只传新露出来的行。对不上时就发视频。对彩色 IDE、固定侧栏和局部滚动，我还想收集更多真实场景。
+**视频和键鼠都走同一条 SSH 连接。** Mac 直接调用系统的 SSH 客户端，沿用 `~/.ssh/config` 中的密钥和跳板机配置。Ubuntu 按需启动采集脚本，断开后退出。只用这条路径，无需另开远程桌面端口，也不用配置公共配对服务。
 
-Apple 芯片版精简压缩包约 0.98 MiB。M3 Pro 同机合成代码滚动，5K60 和 1440p120 两档分开测，三次离屏提交帧率的中位数分别是 59.89 和 119.77 FPS。测试方法和原始记录都在仓库里。真实跨网体验还要看两端网络、采集和显示器。
+第一次需要在 Ubuntu 上安装两份小脚本和桌面依赖，Mac 端添加一次主机别名。前提是 SSH 能非交互登录，Ubuntu 已登录图形桌面。Wayland 还要在现场授权。[配置命令在这里](https://github.com/sontianye/LightDesk/blob/main/docs/guide.md#mac-的-ssh-主机按钮)。
 
-如果你也用 Mac 连开发机，可以先从菜单栏开两次「在本机试用原生演示」。我想听听你的体验。哪种编辑器布局让你觉得滚动变慢了？在两台机器之间切换时，哪个快捷键最容易按错？反馈请用示例内容，别贴连接码或真实桌面。
+远程写中文时，我喜欢在 Mac 上把拼音打完、选好词，再把汉字发给 Ubuntu。X11 下可以这样做，也能一次发多行文字。这两个功能会临时使用远端剪贴板，输入密码建议切回「远端按键」。
 
-## 短帖
+**做得有多小？** 在 Apple 芯片上构建的 0.4.1 版，App 内文件合计约 2.56 MiB，用 `make compact` 生成的 tar.xz 是 1,024,608 字节，约 0.98 MiB。GitHub 目前提供源码 ZIP。装好 Xcode 和 Rust 等构建工具后，在项目目录执行 `make run`，从菜单栏选「在本机试用原生演示」，就能先看看窗口和交互。
 
-**一台 Mac，同时连两台。**
+**滚动代码时呢？** Ubuntu 经 SSH 传 H.264，默认 1080p60，最高可选 4K。另有一条 Mac 主机到 Apple 客户端的 WebRTC 路径，整页垂直滚动时会复用匹配的像素行。M3 Pro 同机合成代码滚动，两档分别测，5K60 和 1440p120 的离屏提交帧率中位数为 59.89 和 119.77 FPS。[这组数据](https://github.com/sontianye/LightDesk/blob/main/docs/validation-0.4.1.md)仅覆盖 Apple 同机测试，Ubuntu 经 SSH 跨网的效果还要单独测。
 
-左边写代码，右边看测试。⌘N 多开一个远程窗口，⌘W 只关当前连接。LightDesk 支持原生 Mac 窗口和 Ubuntu 中文输入，Apple 芯片版精简压缩包约 0.98 MiB。先从菜单栏开两次本机演示就能试，不用分享自己的桌面。
+如果你日常也用 Mac 连 Ubuntu，我最想听听，在哪个操作上你还会想跑回那台机器前？欢迎用示例内容描述场景，记得隐去主机地址和连接信息。
+
+## 中文短帖
+
+**终端里敲 `ssh dev`，LightDesk 里点 `dev`，接着用 Ubuntu 上开着的 Chrome。**
+
+我把现有的 SSH 别名、密钥和跳板机用在了 Mac 原生远程桌面里。Ubuntu 装一次脚本和依赖，保持图形桌面已登录。X11 下还能用 Mac 输入法选词。
+
+Apple 芯片版 App 的精简压缩包约 0.98 MiB。现在开放[源码预览](https://github.com/sontianye/LightDesk)，下载源码后用 `make run` 构建体验。
+
+## English short post
+
+Your SSH alias already gets you a shell. LightDesk uses it to open the Ubuntu desktop you left running, right in a native Mac window. Install the Ubuntu scripts and dependencies once. The Apple Silicon app compresses to 0.98 MiB. [Build the source preview](https://github.com/sontianye/LightDesk).
 
 ## Show HN
 
-**Show HN: LightDesk – A small native remote desktop for working across machines**
+**Show HN: LightDesk – Open your Ubuntu desktop on a Mac over SSH**
 
-I wanted my editor on one remote machine and a live build log on another. In LightDesk, I can open a second Mac window with Cmd-N and close it without disturbing the first session. The Apple Silicon tar.xz is about 0.98 MiB.
+[github.com/sontianye/LightDesk](https://github.com/sontianye/LightDesk)
 
-One optimization came from watching code scroll. When the retained rows match, the Apple path reuses pixels from the previous frame and sends the exposed rows. It falls back to video when the content changes. The repo includes a synthetic scene, raw measurements and the conditions that break the optimization.
+I can type `ssh dev` to get a shell on my Ubuntu machine. Sometimes what I need is the browser tab where I reproduced a layout bug before leaving the office. I built LightDesk to get back to that exact session.
 
-You can try two local demos from the menu bar without granting screen capture access. The UI is in Chinese, with an English quick start. I’d especially like to hear which editor layouts defeat the scroll optimization, and where you find window switching awkward. Please use synthetic examples and keep pairing codes private.
+The Mac app runs the system SSH client, so it uses my existing keys and jump hosts. One SSH connection carries H.264 video in one direction and keyboard and pointer events in the other. The Ubuntu worker runs for the duration of the session. It needs no extra listening port.
+
+You need a logged-in Ubuntu desktop and working non-interactive SSH access. Install the worker scripts and dependencies once, then map an SSH alias to a button on the Mac. Wayland requires local approval. On X11, I can compose Chinese text with the Mac input method and send the result through the remote clipboard.
+
+The Apple Silicon app totals 2.56 MiB of files and compresses to 0.98 MiB with xz. This is a source preview. The [English quick start](https://github.com/sontianye/LightDesk/blob/main/README.en.md) covers the build and a local demo you can try with one Mac. The UI is in Chinese.
+
+Ubuntu over SSH defaults to 1080p60 and offers up to 4K. The 5K60 and 1440p120 figures in the repo come from separate synthetic WebRTC runs on one M3 Pro. That Apple path can reuse unchanged rows as code scrolls. I'd love feedback on how the SSH path feels when scrolling a large diff over a real jump host.
