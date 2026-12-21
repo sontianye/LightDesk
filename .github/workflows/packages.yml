@@ -1,0 +1,88 @@
+name: Build preview packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vX.Y.Z)
+        required: true
+        type: string
+
+# Build only. Signing keys and publication stay off the runner.
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, platform: ubuntu-amd64 }
+          - { os: ubuntu-24.04-arm, platform: ubuntu-arm64 }
+          - { os: ubuntu-24.04, platform: windows-x64 }
+          - { os: ubuntu-24.04, platform: android-arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: "1.93.1"
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+          path: packaging
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+          path: source
+      - name: Check tag and prepare toolchain
+        working-directory: source
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fx "version = \"${TAG#v}\"" Cargo.toml
+          mkdir ../packages
+          git rev-parse HEAD | tee ../packages/commit.txt
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/src --remap-path-prefix=$HOME=/builder" >> "$GITHUB_ENV"
+      - name: Build and test the Ubuntu package
+        if: startsWith(matrix.platform, 'ubuntu')
+        working-directory: source
+        run: |
+          make build
+          bash ../packaging/scripts/deb.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./dist/*.deb xvfb xauth
+          lightdesk --help
+          xvfb-run -a timeout 5 lightdesk-viewer || test "$?" = 124
+          make x11-test
+          cp dist/*.deb ../packages/
+      - name: Build a portable Windows client
+        if: matrix.platform == 'windows-x64'
+        working-directory: source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-posix
+          rustup target add x86_64-pc-windows-gnu
+          make windows CXX=x86_64-w64-mingw32-g++-posix
+          x86_64-w64-mingw32-objdump -p dist/LightDesk-Windows.exe | grep 'DLL Name'
+          cp dist/LightDesk-Windows.exe ../packages/
+          cp /usr/share/doc/mingw-w64-common/copyright ../packages/mingw-w64.txt
+      - name: Build an aligned Android APK for offline signing
+        if: matrix.platform == 'android-arm64'
+        working-directory: source
+        run: |
+          rustup target add aarch64-linux-android
+          export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export ANDROID_PLATFORM="$ANDROID_HOME/platforms/android-35"
+          export ANDROID_NDK="$ANDROID_NDK_HOME" NDK_HOST=linux-x86_64
+          make android
+          cp target/android/app.apk ../packages/unsigned.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.platform }}
+          path: packages/
+          if-no-files-found: error
+          retention-days: 5
