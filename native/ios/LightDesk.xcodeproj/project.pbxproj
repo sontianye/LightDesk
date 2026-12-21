@@ -1,0 +1,413 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03632DE7C33F7082C61118FD /* Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A84E6F6732E04B5D1B4F3C1 /* Display.swift */; };
+		0DBA53B583635258B13E21A1 /* Icon180.png in Resources */ = {isa = PBXBuildFile; fileRef = B4DAF6E8896611E844280452 /* Icon180.png */; };
+		1340290D8074E311C43ED86C /* Icon152.png in Resources */ = {isa = PBXBuildFile; fileRef = 87EB11E30751D38009179266 /* Icon152.png */; };
+		2654164FDA7C10620005BC9B /* Icon120.png in Resources */ = {isa = PBXBuildFile; fileRef = FF95AACC43D8F4A95C56D0E6 /* Icon120.png */; };
+		3E2DFB724C22136789A872F3 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9114C44B17C9D1948C2A4E7A /* App.swift */; };
+		68BDF19C42B7B503B44DF93C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B19AB8B1F619D55103DAA3D4 /* Foundation.framework */; };
+		95B759B80E6519492F44021F /* Still.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD39D6527450F1A63A97BCF /* Still.swift */; };
+		9E6D9A7AA52E6C4503E8A7BD /* Connection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9755FEE060FE09B48872376 /* Connection.swift */; };
+		B78BB975BE5BEB6B372DBD44 /* TouchSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */; };
+		BEF87E18087FEC86214E7A13 /* Scroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8A2C408968A02BA8A49A9B /* Scroll.swift */; };
+		DAC8090E2F1CF32F24293450 /* Icon167.png in Resources */ = {isa = PBXBuildFile; fileRef = FD328BDFE29ED9560A4E6C55 /* Icon167.png */; };
+		F0FD075AEBB477BC6F7B6FA3 /* Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8459D7332BA0C0C196792D4B /* Decoder.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1A84E6F6732E04B5D1B4F3C1 /* Display.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Display.swift; sourceTree = "<group>"; };
+		492D3C5D9C4B1493EBD96708 /* Bridge.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
+		4D8A2C408968A02BA8A49A9B /* Scroll.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Scroll.swift; sourceTree = "<group>"; };
+		5DD39D6527450F1A63A97BCF /* Still.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Still.swift; sourceTree = "<group>"; };
+		8459D7332BA0C0C196792D4B /* Decoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Decoder.swift; sourceTree = "<group>"; };
+		87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TouchSurface.swift; sourceTree = "<group>"; };
+		87EB11E30751D38009179266 /* Icon152.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon152.png; sourceTree = "<group>"; };
+		9114C44B17C9D1948C2A4E7A /* App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		B19AB8B1F619D55103DAA3D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		B4DAF6E8896611E844280452 /* Icon180.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon180.png; sourceTree = "<group>"; };
+		C9755FEE060FE09B48872376 /* Connection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Connection.swift; sourceTree = "<group>"; };
+		E3E6DAF8730119C0D222688D /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F7DAEB5EC64B765536C2566D /* LightDesk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LightDesk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD328BDFE29ED9560A4E6C55 /* Icon167.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon167.png; sourceTree = "<group>"; };
+		FF95AACC43D8F4A95C56D0E6 /* Icon120.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Icon120.png; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F871661C99E9DCAEE82B994B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68BDF19C42B7B503B44DF93C /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05AB82886A3C49835050D3CB /* Apple */ = {
+			isa = PBXGroup;
+			children = (
+				C9755FEE060FE09B48872376 /* Connection.swift */,
+				8459D7332BA0C0C196792D4B /* Decoder.swift */,
+				1A84E6F6732E04B5D1B4F3C1 /* Display.swift */,
+				5DD39D6527450F1A63A97BCF /* Still.swift */,
+				492D3C5D9C4B1493EBD96708 /* Bridge.h */,
+				4D8A2C408968A02BA8A49A9B /* Scroll.swift */,
+			);
+			name = Apple;
+			path = ../apple;
+			sourceTree = "<group>";
+		};
+		2C6A203900064E39208E9E71 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B19AB8B1F619D55103DAA3D4 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		3D16D79A1D93817B3FD49AFC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F7DAEB5EC64B765536C2566D /* LightDesk.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		48CB4FB10CDCF76F2D046DD6 = {
+			isa = PBXGroup;
+			children = (
+				3D16D79A1D93817B3FD49AFC /* Products */,
+				E36F9BDEE8FBB4CBA5B9A4BD /* Frameworks */,
+				05AB82886A3C49835050D3CB /* Apple */,
+				9114C44B17C9D1948C2A4E7A /* App.swift */,
+				87CF605219F60F3D59A6C9C3 /* TouchSurface.swift */,
+				FF95AACC43D8F4A95C56D0E6 /* Icon120.png */,
+				87EB11E30751D38009179266 /* Icon152.png */,
+				FD328BDFE29ED9560A4E6C55 /* Icon167.png */,
+				B4DAF6E8896611E844280452 /* Icon180.png */,
+				E3E6DAF8730119C0D222688D /* Info.plist */,
+			);
+			sourceTree = "<group>";
+		};
+		E36F9BDEE8FBB4CBA5B9A4BD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2C6A203900064E39208E9E71 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2BE3EA1745D93973663A5734 /* LightDesk */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 720EC67BD5CA3CB98A77F246 /* Build configuration list for PBXNativeTarget "LightDesk" */;
+			buildPhases = (
+				30DBB37AB7B8FB9D5EF83C99 /* Sources */,
+				F871661C99E9DCAEE82B994B /* Frameworks */,
+				7A1285971BB525AF70C483BB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LightDesk;
+			productName = LightDesk;
+			productReference = F7DAEB5EC64B765536C2566D /* LightDesk.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		22C436BEED7467853177A723 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8ED1611C9B8575520398382C /* Build configuration list for PBXProject "LightDesk" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 48CB4FB10CDCF76F2D046DD6;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3D16D79A1D93817B3FD49AFC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2BE3EA1745D93973663A5734 /* LightDesk */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7A1285971BB525AF70C483BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2654164FDA7C10620005BC9B /* Icon120.png in Resources */,
+				1340290D8074E311C43ED86C /* Icon152.png in Resources */,
+				DAC8090E2F1CF32F24293450 /* Icon167.png in Resources */,
+				0DBA53B583635258B13E21A1 /* Icon180.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		30DBB37AB7B8FB9D5EF83C99 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E6D9A7AA52E6C4503E8A7BD /* Connection.swift in Sources */,
+				F0FD075AEBB477BC6F7B6FA3 /* Decoder.swift in Sources */,
+				03632DE7C33F7082C61118FD /* Display.swift in Sources */,
+				95B759B80E6519492F44021F /* Still.swift in Sources */,
+				3E2DFB724C22136789A872F3 /* App.swift in Sources */,
+				B78BB975BE5BEB6B372DBD44 /* TouchSurface.swift in Sources */,
+				BEF87E18087FEC86214E7A13 /* Scroll.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		345BB11514E77A705341FDFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你选择的同一网络内的 LightDesk 主机。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeRight UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../target/aarch64-apple-ios/release",
+				);
+				MARKETING_VERSION = 0.4.1;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-llightdesk_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.lightdesk.viewer;
+				PRODUCT_NAME = LightDesk;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../apple/Bridge.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		36BF63B8540FF61FF923E313 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你选择的同一网络内的 LightDesk 主机。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeRight UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../target/aarch64-apple-ios/release",
+				);
+				MARKETING_VERSION = 0.4.1;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-llightdesk_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.lightdesk.viewer;
+				PRODUCT_NAME = LightDesk;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../apple/Bridge.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Osize";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BD33314C51C726A538BC3775 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BDD5D0593006D6EE60E27722 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		720EC67BD5CA3CB98A77F246 /* Build configuration list for PBXNativeTarget "LightDesk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36BF63B8540FF61FF923E313 /* Release */,
+				345BB11514E77A705341FDFB /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8ED1611C9B8575520398382C /* Build configuration list for PBXProject "LightDesk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BDD5D0593006D6EE60E27722 /* Debug */,
+				BD33314C51C726A538BC3775 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 22C436BEED7467853177A723 /* Project object */;
+}

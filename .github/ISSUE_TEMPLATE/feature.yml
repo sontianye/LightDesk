@@ -1,0 +1,23 @@
+name: 功能建议 / Feature request
+description: 说说你想完成的工作 / Describe what you want to do
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可用中文或英文。请用虚构示例，勿附连接码、地址、密钥或私人屏幕内容。
+
+        Chinese or English is welcome. Use fictional examples and omit pairing codes, addresses, keys and private screen content.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景 / Use case
+      description: 你在哪些设备上遇到了什么困难？ / What gets in the way, and on which devices?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望效果 / Desired outcome
+      description: 怎样判断这个功能解决了问题？ / How would you know the change solved the problem?
+    validations:
+      required: true

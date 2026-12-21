@@ -1,0 +1,4 @@
+{"codec":"H.264","fps":60,"width":2560,"height":1440,"frames":299,"dropped":5,"seconds":5.00070000000298,"stats":"2560×1440  ·  H264  ·  55 FPS  ·  0.3 Mbps  ·  1 ms"}
+{"codec":"H.265","fps":120,"width":2560,"height":1440,"frames":539,"dropped":241,"seconds":5.00289999999851,"stats":"2560×1440  ·  H265  ·  59 FPS  ·  0.4 Mbps  ·  1 ms"}
+{"codec":"H.265","fps":60,"width":3840,"height":2160,"frames":299,"dropped":3,"seconds":5.002099999997765,"stats":"3840×2160  ·  H265  ·  59 FPS  ·  0.4 Mbps  ·  1 ms"}
+{"codec":"H.265","fps":60,"width":5120,"height":2880,"frames":206,"dropped":0,"seconds":5.002099999997765,"stats":"5120×2880  ·  H265  ·  38 FPS  ·  0.4 Mbps  ·  1 ms"}

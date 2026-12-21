@@ -1,0 +1,4 @@
+{"codec":"H.265","direct":false,"firstFrameMs":347,"fps":60,"height":2880,"reconstructedFPS":59.893776391146403,"stripsIncludingWarmup":368,"submittedFPS":59.893776391146403,"width":5120}
+{"codec":"H.265","direct":false,"firstFrameMs":290,"fps":120,"height":1440,"reconstructedFPS":119.78492905967963,"stripsIncludingWarmup":729,"submittedFPS":119.78492905967963,"width":2560}
+{"codec":"H.265","direct":false,"firstFrameMs":357,"fps":60,"height":2880,"reconstructedFPS":59.941058957708471,"stripsIncludingWarmup":368,"submittedFPS":59.941058957708471,"width":5120}
+{"codec":"H.265","direct":false,"firstFrameMs":316,"fps":120,"height":1440,"reconstructedFPS":119.77025106597445,"stripsIncludingWarmup":729,"submittedFPS":119.77025106597445,"width":2560}

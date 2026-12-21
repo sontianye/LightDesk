@@ -1,0 +1,4 @@
+{"simulatedNAT":false,"path":"本地直连 · host / host","firstFrameMs":4010,"stats":"本地直连 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 2 ms","pointerSamples":15,"pointerMedianMs":31,"pointerMaxMs":34}
+{"simulatedNAT":true,"path":"ICE 直连 · prflx / srflx","firstFrameMs":4692,"stats":"ICE 直连 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 1 ms","pointerSamples":15,"pointerMedianMs":32,"pointerMaxMs":40}
+{"simulatedNAT":true,"oneWayDelayMs":20,"path":"ICE 直连 · prflx / srflx","firstFrameMs":3694,"stats":"ICE 直连 · 1280×720 · H265 · 58 FPS · 0.1 Mbps · 41 ms","pointerSamples":15,"pointerMedianMs":80,"pointerMaxMs":98}
+{"simulatedNAT":false,"oneWayDelayMs":0,"path":"中继 · relay / host","firstFrameMs":4622,"stats":"中继 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 1 ms","pointerSamples":15,"pointerMedianMs":30,"pointerMaxMs":48}

@@ -1,0 +1,3 @@
+{"codec": "H.265", "direct": true, "firstFrameMs": 3316, "fps": 60, "height": 1440, "pointerMaxMs": 16.831916662340518, "pointerMedianMs": 16.76716666406719, "pointerSamples": 15, "width": 2560}
+{"simulatedNAT":false,"oneWayDelayMs":0,"path":"本地直连 · host / host","firstFrameMs":4757,"stats":"本地直连 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 1 ms","pointerSamples":15,"pointerMedianMs":31,"pointerMaxMs":35}
+{"simulatedNAT":true,"oneWayDelayMs":20,"path":"ICE 直连 · prflx / srflx","firstFrameMs":3894,"stats":"ICE 直连 · 1280×720 · H265 · 59 FPS · 0.1 Mbps · 44 ms","pointerSamples":15,"pointerMedianMs":65,"pointerMaxMs":83}

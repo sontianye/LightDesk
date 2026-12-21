@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  font:
+    15px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #18223d;
+  background: #f4f7fc;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+header,
+nav,
+.row,
+#compose {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+button {
+  border: 0;
+  justify-content: center;
+  font-weight: 550;
+  border-radius: 10px;
+  background: #405cf4;
+  color: white;
+  padding: 10px 16px;
+  transition: background 0.15s;
+}
+button:hover {
+  background: #324ad9;
+}
+button:disabled {
+  opacity: 0.64;
+  cursor: progress;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#home {
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 26px;
+  padding: 32px 16px;
+  background:
+    radial-gradient(ellipse at 50% 0, #e3ecff, transparent 68%),
+    radial-gradient(#dce3f1 0.8px, transparent 0.9px) 0 0/20px 20px;
+}
+header {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.85px;
+  gap: 10px;
+}
+header svg {
+  width: 33px;
+  height: 33px;
+}
+#join {
+  width: min(414px, 100%);
+  padding: 30px 34px 34px;
+  border: 1px solid #dce3f3;
+  border-radius: 24px;
+  background: white;
+  box-shadow:
+    0 18px 56px #2c418013,
+    0 2px 5px #2c418005;
+}
+.art {
+  display: block;
+  width: 89%;
+  margin: 0 auto 22px;
+}
+h1 {
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+#host {
+  text-align: center;
+  font-size: 14px;
+  color: #62718f;
+  margin: 9px 0 26px;
+  font-variant-numeric: tabular-nums;
+}
+#host::before,
+#mode::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1aba8e;
+  margin: 0 8px 2px 0;
+}
+label {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: #52617c;
+  font-weight: 500;
+}
+select,
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dbe1ee;
+  border-radius: 10px;
+  padding: 0 12px;
+  height: 44px;
+  color: #18223d;
+  background: #f8faff;
+  font-size: 15px;
+  outline-color: #536afc;
+}
+.field,
+.row {
+  margin: 16px 0;
+}
+summary {
+  font-size: 13px;
+  color: #56668b;
+  padding: 2px 0 6px;
+}
+#connect {
+  width: 100%;
+  height: 48px;
+  margin-top: 16px;
+  box-shadow: 0 4px 10px #405cf42a;
+  font-size: 16px;
+}
+#error:not(:empty) {
+  font-size: 14px;
+  color: #b5333d;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+footer {
+  font-size: 12px;
+  color: #687795;
+}
+footer span {
+  margin: 0 6px;
+}
+#session {
+  position: fixed;
+  inset: 0;
+  background: #090b10;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+nav,
+#tools {
+  background: #191d27;
+  padding: 8px 14px;
+}
+nav {
+  gap: 6px;
+  font-size: 13px;
+}
+nav button,
+#shortcuts button {
+  background: transparent;
+  padding: 8px;
+  gap: 6px;
+  border-radius: 7px;
+}
+nav button:hover,
+#shortcuts button:hover,
+nav button[aria-pressed='true'] {
+  background: #333948;
+}
+.mark {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+#stats {
+  color: #adb7cd;
+  font:
+    12px ui-monospace,
+    monospace;
+  margin: 0 auto 0 10px;
+}
+#exit {
+  background: #422933;
+  color: #ffb7bd;
+  padding-inline: 12px;
+}
+#surface {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.option {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+.option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #405cf4;
+}
+video,
+#detail {
+  position: absolute;
+  pointer-events: none;
+}
+#cursor {
+  position: absolute;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0009;
+  background: #4d62ff;
+  transform: translate(-50%, -50%);
+}
+#tools {
+  display: grid;
+  gap: 8px;
+}
+#shortcuts {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+}
+#shortcuts button {
+  border: 1px solid #384157;
+  font:
+    13px ui-monospace,
+    monospace;
+  white-space: nowrap;
+  padding: 7px 11px;
+}
+#text {
+  flex: 1;
+  height: 38px;
+  font-size: 16px;
+}
+#notice:not(:empty) {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #151a25eb;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  #join {
+    padding: 24px;
+  }
+  #home {
+    gap: 20px;
+  }
+  .mark,
+  #magnify span {
+    display: none;
+  }
+  nav {
+    gap: 2px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  #stats {
+    margin-left: 5px;
+    font-size: 10px;
+    max-width: 110px;
+  }
+  nav button,
+  #exit {
+    padding: 7px;
+  }
+  #mode::before {
+    margin-right: 5px;
+  }
+}
+@media (max-height: 620px) {
+  .art {
+    display: none;
+  }
+  #home {
+    gap: 14px;
+    padding-block: 16px;
+  }
+}
+
+#cancel {
+  width: 100%;
+  margin-top: 8px;
+  color: #46557a;
+  background: #edf1fc;
+}
+#cancel:hover {
+  background: #dfe7ff;
+}
+
+nav {
+  flex-shrink: 0;
+}
+nav button,
+#mode {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#stats {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#session[data-pad] #cursor {
+  width: 17px;
+  height: 17px;
+  box-shadow:
+    0 0 0 1px #182337,
+    0 1px 8px #000a;
+}
+@media (pointer: coarse) {
+  nav button,
+  #exit {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  #shortcuts button {
+    min-height: 38px;
+    min-width: 38px;
+  }
+}
+@media (max-width: 410px) {
+  #exit {
+    font-size: 0;
+    gap: 0;
+  }
+  #stats {
+    white-space: normal;
+    line-height: 1.25;
+    max-height: 2.5em;
+  }
+}

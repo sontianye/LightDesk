@@ -1,0 +1,50 @@
+name: CI
+
+"on":
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: "1.93.1"
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install Rust, Clippy and rustfmt
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt
+      - name: Rust tests and lint, JavaScript syntax and Python unit tests
+        run: make test
+      - name: Test Ubuntu video and input on a disposable X server
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth python3-gi python3-xlib \
+            gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-x \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly
+          make x11-test
+      - name: Build Linux binary, standalone viewer and checked source archive
+        if: runner.os == 'Linux'
+        run: make build viewer source
+      - name: Test scroll codec, type-check AppKit tests and build Mac app
+        if: runner.os == 'macOS'
+        run: |
+          make scroll-test
+          swiftc -typecheck tests/TextInputTest.swift native/mac/Surface.swift native/mac/TextSheet.swift
+          make mac

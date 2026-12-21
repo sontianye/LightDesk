@@ -1,0 +1,10 @@
+{"codec": "H.265", "direct": false, "firstFrameMs": 317, "fps": 60, "height": 720, "pointerMaxMs": 18.66416666598525, "pointerMedianMs": 16.63945832842728, "pointerSamples": 15, "width": 1280}
+{"codec": "H.265", "decodedFPS": 59.94122263607092, "direct": false, "firstFrameMs": 270, "fps": 60, "height": 720, "submittedFPS": 59.94122263607092, "width": 1280}
+{"codec": "H.264", "direct": false, "firstFrameMs": 314, "fps": 60, "height": 1440, "pointerMaxMs": 16.92279166309163, "pointerMedianMs": 16.616583328868728, "pointerSamples": 15, "width": 2560}
+{"codec": "H.264", "decodedFPS": 59.712076952308884, "direct": false, "firstFrameMs": 279, "fps": 60, "height": 1440, "submittedFPS": 59.712076952308884, "width": 2560}
+{"codec": "H.265", "direct": false, "firstFrameMs": 334, "fps": 60, "height": 1440, "pointerMaxMs": 33.55770833150018, "pointerMedianMs": 29.78116666781716, "pointerSamples": 15, "width": 2560}
+{"codec": "H.265", "decodedFPS": 59.85522815963406, "direct": false, "firstFrameMs": 291, "fps": 60, "height": 1440, "submittedFPS": 59.85522815963406, "width": 2560}
+{"codec": "H.265", "direct": false, "firstFrameMs": 334, "fps": 120, "height": 1440, "pointerMaxMs": 18.7431666709017, "pointerMedianMs": 16.490750000230037, "pointerSamples": 15, "width": 2560}
+{"codec": "H.265", "decodedFPS": 110.74551136261678, "direct": false, "firstFrameMs": 289, "fps": 120, "height": 1440, "submittedFPS": 110.74551136261678, "width": 2560}
+{"codec": "H.265", "decodedFPS": 59.82324623672485, "direct": false, "firstFrameMs": 291, "fps": 60, "height": 2160, "submittedFPS": 59.82324623672485, "width": 3840}
+{"codec": "H.265", "decodedFPS": 47.78649673064369, "direct": false, "firstFrameMs": 338, "fps": 60, "height": 2880, "submittedFPS": 47.78649673064369, "width": 5120}

@@ -1,0 +1,49 @@
+[package]
+name = "lightdesk"
+version = "0.4.1"
+description = "Native remote desktop for working across Mac and Ubuntu over WebRTC or SSH"
+repository = "https://github.com/sontianye/LightDesk"
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[lib]
+name = "lightdesk_mobile"
+path = "src/mobile.rs"
+crate-type = ["staticlib"]
+test = false
+doctest = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+getrandom = "0.4"
+subtle = "2"
+base64 = "0.22"
+bytes = "1"
+socket2 = "0.6"
+mqttbytes = "0.6"
+aes-gcm = "0.10"
+sha2 = "0.10"
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["apple-crypto"] }
+native-tls = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["aws-lc-rs"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+webpki-roots = "1"
+
+[target.'cfg(any(target_os = "android", target_os = "windows"))'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true

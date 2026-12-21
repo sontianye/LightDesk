@@ -1,0 +1,2 @@
+{"simulatedNAT":false,"oneWayDelayMs":0,"path":"本地直连 · host / host","firstFrameMs":4708,"stats":"本地直连 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 2 ms","pointerSamples":15,"pointerMedianMs":30,"pointerMaxMs":32}
+{"simulatedNAT":true,"oneWayDelayMs":20,"path":"ICE 直连 · prflx / srflx","firstFrameMs":4377,"stats":"ICE 直连 · 1280×720 · H265 · 60 FPS · 0.1 Mbps · 44 ms","pointerSamples":15,"pointerMedianMs":79,"pointerMaxMs":82}

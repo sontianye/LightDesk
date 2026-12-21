@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>LightDesk · 远程桌面</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/app.css" />
+  <script src="/app.js" defer></script>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="brand" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="#425cf3" />
+        <path d="M8 8h5v11h11v5H8z" fill="white" />
+        <path d="M17 8h7v7h-7z" fill="#a0d7ff" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5" /></symbol>
+      <symbol id="padIcon" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="M2 15h20m-10 0v5M8 8l5 2-3 1-1 2z" />
+      </symbol>
+      <symbol id="keys" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8" />
+      </symbol>
+      <symbol id="power" viewBox="0 0 24 24"><path d="M12 3v9M7 5a9 9 0 1 0 10 0" /></symbol>
+    </svg>
+    <main id="home">
+      <header>
+        <svg><use href="#brand" /></svg>LightDesk
+      </header>
+      <form id="join">
+        <svg viewBox="0 0 340 156" class="art" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2=".6" y2="1">
+              <stop stop-color="#c6ecff" />
+              <stop offset="1" stop-color="#709afc" />
+            </linearGradient>
+            <linearGradient id="ridge" x2=".2" y2="1">
+              <stop stop-color="#729aff" />
+              <stop offset="1" stop-color="#315ceb" />
+            </linearGradient>
+            <linearGradient id="hill" x2="1" y2=".3">
+              <stop stop-color="#3555ed" />
+              <stop offset="1" stop-color="#141c8b" />
+            </linearGradient>
+            <symbol id="wall" viewBox="0 0 180 105" preserveAspectRatio="xMidYMid slice">
+              <path fill="url(#sky)" d="M0 0h180v105H0z" />
+              <circle fill="#fff" opacity=".85" cx="118" cy="31" r="15" />
+              <path fill="url(#ridge)" d="M0 63Q33 20 76 58T180 34v71H0z" />
+              <path fill="#b1ebff" d="M0 86Q37 103 100 60T180 43v62H0z" />
+              <path fill="url(#hill)" d="M0 89C74 75 122 85 180 39v66H0z" />
+            </symbol>
+          </defs>
+          <ellipse fill="#e5eafd" cx="170" cy="144" rx="125" ry="6" />
+          <g fill="none" stroke="#d9dff5" stroke-dasharray="3 5">
+            <ellipse cx="171" cy="80" rx="149" ry="53" />
+            <ellipse cx="171" cy="80" rx="166" ry="38" />
+          </g>
+          <path d="M140 116h28l5 24h-38z" fill="#abb6d5" />
+          <rect x="118" y="139" width="72" height="5" rx="2.5" fill="#7382a4" />
+          <rect x="59" y="8" width="190" height="115" rx="10" fill="#202b4d" />
+          <use href="#wall" x="64" y="13" width="180" height="105" />
+          <rect
+            x="222"
+            y="57"
+            width="52"
+            height="90"
+            rx="10"
+            fill="#18223e"
+            stroke="white"
+            stroke-width="2"
+          />
+          <use href="#wall" x="226" y="61" width="44" height="82" />
+          <rect x="239" y="63" width="18" height="5" rx="2.5" fill="#18223e" />
+          <path
+            d="M37 39v14m-7-7h14m242-20v10m-5-5h10"
+            stroke="#647afc"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <circle cx="304" cy="94" r="4" fill="#73c4ff" />
+        </svg>
+        <h1>连接远程桌面</h1>
+        <p id="host"></p>
+        <label class="field" id="keyField"
+          >连接密钥<input
+            id="key"
+            type="password"
+            placeholder="输入主机生成的密钥"
+            autocomplete="off"
+            required
+        /></label>
+        <div class="row">
+          <label
+            >分辨率上限<select id="width">
+              <option value="1280">720p</option>
+              <option value="1920">1080p</option>
+              <option value="2560" selected>1440p</option>
+              <option value="3840">4K</option>
+              <option value="5120">5K</option>
+            </select></label
+          >
+          <label
+            >帧率上限<select id="fps">
+              <option value="60">60 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="120">120 FPS</option>
+            </select></label
+          >
+        </div>
+        <details>
+          <summary>传输设置</summary>
+          <div class="row">
+            <label
+              >视频编码<select id="codec">
+                <option value="auto">自动</option>
+                <option>H.264</option>
+                <option>H.265</option>
+              </select></label
+            >
+            <label
+              >目标码率<select id="mbps">
+                <option value="0">自动</option>
+                <option value="4">4 Mbps</option>
+                <option value="8">8 Mbps</option>
+                <option value="16">16 Mbps</option>
+                <option value="24">24 Mbps</option>
+                <option value="40">40 Mbps</option>
+              </select></label
+            >
+          </div>
+          <label class="option"
+            ><input id="sharpen" type="checkbox" checked />静止时增强文字清晰度（Mac）</label
+          >
+          <div id="relay" hidden>
+            <label class="field"
+              >可选的 TURN 中继<input
+                id="turn"
+                placeholder="turns:turn.example.org:5349"
+                autocomplete="off"
+            /></label>
+            <div class="row">
+              <label>用户名<input id="turnUser" autocomplete="off" /></label>
+              <label>临时凭据<input id="turnPass" type="password" autocomplete="off" /></label>
+            </div>
+          </div>
+          <label class="option"><input id="autoRetry" type="checkbox" checked />网络中断后自动重连</label>
+        </details>
+        <div id="error" role="alert"></div>
+        <button id="connect">
+          <span>连接桌面</span><svg class="icon"><use href="#arrow" /></svg>
+        </button>
+        <button id="cancel" type="button" hidden>取消连接</button>
+      </form>
+      <footer>WebRTC 加密传输 <span>·</span> 仅连接信任的设备</footer>
+    </main>
+    <section id="session" hidden>
+      <nav>
+        <svg class="mark"><use href="#brand" /></svg>
+        <strong id="mode"></strong><output id="stats"></output>
+        <button id="magnify" title="缩放画面">
+          <svg class="icon"><use href="#zoom" /></svg><span>100%</span>
+        </button>
+        <button id="pad" aria-pressed="false" title="触控板模式" aria-label="触控板模式" hidden>
+          <svg class="icon"><use href="#padIcon" /></svg>
+        </button>
+        <button id="keyboard" title="键盘与快捷键">
+          <svg class="icon"><use href="#keys" /></svg>
+        </button>
+        <button id="full" title="切换全屏">
+          <svg class="icon"><use href="#expand" /></svg>
+        </button>
+        <button id="exit" aria-label="断开连接" title="断开连接">
+          <svg class="icon"><use href="#power" /></svg>断开
+        </button>
+      </nav>
+      <div id="surface" tabindex="0">
+        <video muted autoplay playsinline disablepictureinpicture></video
+        ><canvas id="detail" hidden></canvas><span id="cursor" hidden></span>
+        <p id="notice" role="status"></p>
+      </div>
+      <div id="tools" hidden>
+        <div id="shortcuts"></div>
+        <form id="compose">
+          <input id="text" autocomplete="off" maxlength="1024" placeholder="输入中文或粘贴文字" /><button>
+            发送
+          </button>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

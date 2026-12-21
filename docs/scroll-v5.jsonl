@@ -1,0 +1,2 @@
+{"width": 5120, "fps": 60, "seconds": 30.007, "units": 1795, "strips": 1790, "unitsPerSecond": 59.82, "payloadMbps": 3.86, "refreshMs": 64.86, "p95GapMs": 18.69, "p99GapMs": 19.72, "maxGapMs": 81.58}
+{"width": 2560, "fps": 120, "seconds": 30.004, "units": 3596, "strips": 3585, "unitsPerSecond": 119.85, "payloadMbps": 3.67, "refreshMs": 17.02, "p95GapMs": 9.44, "p99GapMs": 10.05, "maxGapMs": 29.63}

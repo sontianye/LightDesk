@@ -1,0 +1,31 @@
+name: 故障报告 / Bug report
+description: 帮助我们复现问题 / Help us reproduce a problem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可用中文或英文。公开前请删除连接码、邀请链接、密钥、IP、主机名和截图中的私人内容。安全漏洞请[私下报告](https://github.com/sontianye/LightDesk/security/advisories/new)。
+
+        Chinese or English is welcome. Remove pairing codes, invite links, keys, IPs, hostnames and private screen content. [Report vulnerabilities privately](https://github.com/sontianye/LightDesk/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与环境 / Version and setup
+      description: LightDesk 版本或提交、客户端和主机系统、连接模式 / Version or commit, client and host OS, connection mode
+      placeholder: "0.4.1 · macOS 15 → Ubuntu 24.04 (X11) · SSH"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 用虚构数据说明最少操作和出现频率。 / Use dummy data and mention how often it happens.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual behavior
+      description: 若涉及画质或延迟，请附分辨率、帧率和网络环境。 / For quality or latency issues, include resolution, frame rate and network type.
+    validations:
+      required: true

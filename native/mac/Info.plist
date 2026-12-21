@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>LightDesk</string>
+<key>CFBundleIdentifier</key><string>local.lightdesk.host</string>
+<key>CFBundleIconFile</key><string>LightDesk</string>
+<key>CFBundleName</key><string>LightDesk</string>
+<key>CFBundleDisplayName</key><string>LightDesk</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.4.1</string>
+<key>CFBundleVersion</key><string>7</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSScreenCaptureUsageDescription</key><string>把你主动共享的主屏幕发送到已连接设备。</string>
+<key>NSLocalNetworkUsageDescription</key><string>连接同一私网内持有邀请链接的设备。</string>
+</dict></plist>

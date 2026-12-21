@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密安全报告 / Report a vulnerability privately
+    url: https://github.com/sontianye/LightDesk/security/advisories/new
+    about: 请勿将漏洞细节发到公开 Issue。 / Keep vulnerability details private.
+  - name: 安装与使用 / Setup guide
+    url: https://github.com/sontianye/LightDesk/blob/main/docs/guide.md
+    about: 配置 SSH、输入法与连接码。 / Configure SSH, input methods and pairing.

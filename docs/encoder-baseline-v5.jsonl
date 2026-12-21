@@ -1,0 +1,3 @@
+{"width": 2560, "fps": 120, "intervals": 529, "seconds": 5.001817833006498, "encodedFPS": 105.76, "medianGapMs": 10.17, "maxGapMs": 13.64}
+{"width": 3840, "fps": 60, "intervals": 300, "seconds": 5.004213249994791, "encodedFPS": 59.95, "medianGapMs": 16.64, "maxGapMs": 23.85}
+{"width": 5120, "fps": 60, "intervals": 240, "seconds": 5.004288166994229, "encodedFPS": 47.96, "medianGapMs": 19.91, "maxGapMs": 24.87}
