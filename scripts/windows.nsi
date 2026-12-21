@@ -8,6 +8,14 @@ OutFile "LightDesk-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\LightDesk"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
+!ifdef SIGN_THUMBPRINT
+  !define SIGN_UNINSTALLER 'signtool.exe sign /fd SHA256 /sha1 ${SIGN_THUMBPRINT} ${SIGN_TIMESTAMP} "%1"'
+  !ifdef SIGN_TEST
+    !uninstfinalize '${SIGN_UNINSTALLER}' = 0
+  !else
+    !uninstfinalize '${SIGN_UNINSTALLER} && signtool.exe verify /pa /tw "%1"' = 0
+  !endif
+!endif
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "LightDesk"
 VIAddVersionKey "FileDescription" "LightDesk x64 Setup"

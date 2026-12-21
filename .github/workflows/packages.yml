@@ -121,6 +121,16 @@ jobs:
           }
           $uninstall = Start-Process "$app\Uninstall.exe" /S -Wait -PassThru
           if ($uninstall.ExitCode -or (Test-Path $app) -or (Test-Path $link)) { throw 'Uninstall failed' }
+      - name: Verify signing of the viewer, installer and uninstaller
+        working-directory: build
+        env:
+          TAG: ${{ inputs.tag }}
+          LIGHTDESK_TEST_RUNNER: ${{ runner.environment }}
+        run: |
+          $zip = "LightDesk-$($env:TAG.Substring(1))-Windows-x64.zip"
+          Copy-Item LightDesk-Windows.exe LightDesk.exe
+          Compress-Archive -LiteralPath LightDesk.exe,LICENSE,NOTICE,dependencies.txt,mingw-w64.txt -DestinationPath $zip
+          ../scripts/sign-windows.ps1 -Check -Zip $zip -Sha256 (Get-FileHash $zip).Hash
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: windows-setup
