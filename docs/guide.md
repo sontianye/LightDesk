@@ -4,7 +4,7 @@
 
 ## 用 Mac 连接
 
-在 macOS 13 及以上使用 Xcode、Rust 1.89+ 和 Python 3 构建。执行 `make run` 构建并打开本机应用。App 常驻菜单栏，退出前请停止仍在运行的共享。
+在 macOS 13 及以上下载[通用 DMG](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-macOS-universal.dmg)，把 LightDesk 拖入「应用程序」后打开。这个预览版只做了本地签名，未经 Apple 公证，系统可能拦截。请先核对下载来源和校验值，参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。App 常驻菜单栏，退出前请停止仍在运行的共享。
 
 1. 在控制端打开 LightDesk，点菜单栏的显示器图标，选「在本机试用原生演示」。画面完全合成，不需要网络、录屏或控制权限。点「断开」返回连接窗口。
 2. 在被控 Mac 上打开 LightDesk，选择「测试公网连接 · 合成画面」，复制弹出的 `LD2-` 连接码。被控 Ubuntu 的启动方法见下文。
@@ -15,13 +15,23 @@
 
 **持码者在共享期间可重连。** 收起二维码或关闭控制端不会撤销授权。请通过可信渠道传码，不要公开，也不要在同一台 Mac 上控制自己的真实桌面。主机停止后再次启动会生成新码。
 
-本轮测试使用 Apple 芯片和 macOS 15.7.3。本地临时签名，未公证。可用 `tar -xf LightDesk-macOS.tar.xz` 解包。启动应用不会自动共享。原生窗口通过 VideoToolbox 硬件解码，显示队列最多暂存一张待提交的图。网络线程独立收发，鼠标移动事件只保留最新位置。成功出画后意外断线时会尝试重连，最多四次。点取消或关闭窗口即可结束。
+通用 DMG 同时支持 Apple 芯片和 Intel。Apple 芯片也可以下载精简包，用 `tar -xf LightDesk-0.4.1-macOS-arm64.tar.xz` 解包。启动应用不会自动共享。原生窗口通过 VideoToolbox 硬件解码，显示队列最多暂存一张待提交的图。网络线程独立收发，鼠标移动事件只保留最新位置。成功出画后意外断线时会尝试重连，最多四次。点取消或关闭窗口即可结束。
 
 ### Mac 的 SSH 主机按钮
 
 配置了主机快捷方式的 Mac 版本在启动时显示连接窗口。选择画质后直接点主机名即可，连接码输入框可留空。此路径用系统 SSH 同时传输 H.264 和键鼠事件，沿用现有的主机密钥校验、身份验证和跳板配置，需要 Mac 当前能通过 SSH 访问目标。默认 1080p60，最大 4K，图像不会超过源桌面尺寸。关闭窗口或点击「断开」即可结束本次共享。这个入口没有开机服务，不通过公共信令配对。
 
-在 Ubuntu 桌面用户下安装[被控端依赖](#ubuntu-被控端)，已有正常工作的 SSH 和已登录的图形会话即可。以下命令在 Ubuntu 源码目录执行，`ln -s` 遇到已有安装会停止，请先检查原来的指向。仅使用 SSH 时无需构建 Rust 主程序。
+先[安装 Ubuntu 预览版](#安装-ubuntu-预览版)。在已登录 Ubuntu 图形桌面的用户下执行以下两行，给 SSH 会话添加入口。遇到已有文件请先核对原来的指向，命令不会覆盖它。
+
+```sh
+mkdir -p "$HOME/.local/bin"
+ln -s /usr/lib/lightdesk/ubuntu-host.py "$HOME/.local/bin/lightdesk-session"
+```
+
+<details>
+<summary>只装 SSH 脚本，跳过完整 DEB</summary>
+
+先安装[桌面依赖](#ubuntu-被控端)。在 Ubuntu 的源码目录执行以下命令，无需编译 Rust。
 
 ```sh
 (
@@ -33,6 +43,8 @@
   ln -s "$root/ubuntu-host.py" "$HOME/.local/bin/lightdesk-session"
 )
 ```
+
+</details>
 
 Mac 上先用系统 SSH 验证自己信任的主机，配置好非交互登录和主机密钥。下例中的 `studio-linux` 是你自己在 `~/.ssh/config` 中定义的别名。应用强制检查主机密钥，不接收密码或任意 SSH 参数。
 
@@ -46,7 +58,7 @@ Mac 上先用系统 SSH 验证自己信任的主机，配置好非交互登录�
   plutil -insert Studio -string studio-linux "$config"
   plutil -lint "$config"
 )
-dist/LightDesk.app/Contents/MacOS/LightDesk --native-probe 1280 60 h264 --ssh-demo studio-linux
+/Applications/LightDesk.app/Contents/MacOS/LightDesk --native-probe 1280 60 h264 --ssh-demo studio-linux
 ```
 
 最后一行只收合成视频。重新打开 App 后点「Studio」才会连接真实桌面。配置文件是「显示名称 → SSH 别名」字典，保存在应用外。旧个人版若打包过清单，请先把其中的 `Contents/Resources/SSHHosts.plist` 移到上面的路径，保留已有配置且不要提交到仓库。
@@ -61,17 +73,36 @@ dist/LightDesk.app/Contents/MacOS/LightDesk --native-probe 1280 60 h264 --ssh-de
 
 ## iPhone 和 iPad
 
-执行下方 `make ios-project`，完整解压 `dist/LightDesk-iOS-project.zip`。打开其中的 `native/ios/LightDesk.xcodeproj`，在签名设置选择自己的 Team 和可用的 Bundle ID，在 iOS / iPadOS 17 以上的 ARM64 真机运行。已带预编译 Rust 静态库，保持目录结构即可。另有`dist/LightDesk-iOS-unsigned.zip`供检查，不能直接安装。未使用个人开发者账号签名，尚无真机结果。
+[下载页](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)里的 IPA 已编译，未签名，需要开发者完成签名和设备授权，不能在手机上直接安装。当前暂无 [TestFlight](https://developer.apple.com/testflight/) 邀请。
+
+自行编译请执行下方 `make ios-project`，完整解压 `dist/LightDesk-iOS-project.zip`。打开其中的 `native/ios/LightDesk.xcodeproj`，在签名设置选择自己的 Team 和可用的 Bundle ID，在 iOS / iPadOS 17 以上的 ARM64 真机运行。已带预编译 Rust 静态库，保持目录结构即可。另有`dist/LightDesk-iOS-unsigned.zip`供检查，不能直接安装。未使用个人开发者账号签名，尚无真机结果。
 
 粘贴连接码，选分辨率和帧率。整块画面及黑边都可以作触控板。单指移动，轻点单击，长按后松手为右键，按住后移动可拖动。双指滚动，捏合放大，放大后视野跟随指针。文字按钮调用本机输入法。退到后台会断开，需要重新连接。暂未做外接键盘完整映射。
 
 ## Android 手机和平板
 
-用 `make android` 生成 `dist/LightDesk-Android-arm64.apk`，适用 Android 8.0 及以上。APK 用本地测试密钥签名，没有上架或在设备上验证。粘贴连接码后选择画质，建议先用 1080p60。MediaCodec 将画面输出到 Surface。5K 需要设备具备对应的 HEVC 解码能力。支持单指指针、轻点、拖动、双指滚动、捏合缩放和文字输入。
+在 Android 8.0 及以上的 ARM64 设备上使用[发布版 APK](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-Android-arm64.apk)。它使用独立的 LightDesk 发布证书，签名证书 SHA-256 为 `227821db4389b60035bde11b1f146fb08262cfdaef8622967617e729f92626b2`。本地 `make android` 使用测试签名，二者不能互相覆盖升级。公开包尚未上架或在真机验证。
+
+粘贴连接码后选择画质，建议先用 1080p60。MediaCodec 将画面输出到 Surface。5K 需要设备具备对应的 HEVC 解码能力。支持单指指针、轻点、拖动、双指滚动、捏合缩放和文字输入。
 
 ## Windows
 
-`make windows` 生成的 `dist/LightDesk-Windows.exe`未经签名。使用 Win32、Media Foundation 的 H.264 解码器和 Direct3D 9。需要系统媒体组件和可显示 NV12 的显卡驱动。可选 1440p120 或最高 4K60，未实现 HEVC。解码加速取决于系统，尚未验证实际帧率。
+在[下载页](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)选择 Windows x64 安装程序，安装完成后从开始菜单打开 LightDesk。安装仅面向当前用户，可在「已安装的应用」中卸载。要免安装，请解压便携 ZIP，运行 `LightDesk.exe`。两种包均未签名，Windows 可能提示未知发布者。使用 Win32、Media Foundation 的 H.264 解码器和 Direct3D 9。需要系统媒体组件和可显示 NV12 的显卡驱动。可选 1440p120 或最高 4K60，未实现 HEVC。解码加速取决于系统，尚未验证实际帧率。
+
+## 安装 Ubuntu 预览版
+
+在 Ubuntu 上运行 `dpkg --print-architecture` 查看架构。下载 [AMD64 · Ubuntu 22.04+](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/lightdesk_0.4.1_amd64.deb) 或 [ARM64 · Ubuntu 24.04+](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/lightdesk_0.4.1_arm64.deb)。在下载目录执行安装命令，APT 会处理依赖。包内没有开机服务，安装后不会自动共享。
+
+```sh
+sudo apt install "./lightdesk_0.4.1_$(dpkg --print-architecture).deb"
+```
+
+- **从 Mac 通过 SSH 访问**　回到 [SSH 主机按钮](#mac-的-ssh-主机按钮)，用桌面用户创建链接。不需要启动 LD2。
+- **控制另一台机器**　在应用菜单里打开 LightDesk 或执行 `lightdesk-viewer`，粘贴另一台机器的 LD2 连接码。
+- **让另一台机器连接**　在登录桌面的普通用户终端运行 `lightdesk --direct --demo`，先试合成画面。用 Ctrl+C 停止。真实共享使用 `lightdesk --direct --share`，需要允许控制时再加 `--control`。请阅读[连接限制](#连接路径与限制)。
+- **卸载**　先关闭窗口、停止共享，再执行 `sudo apt remove lightdesk`。如果曾手动添加 SSH 链接，确认它仍指向 `/usr/lib/lightdesk/ubuntu-host.py` 后再删除该链接。
+
+以下 Ubuntu 编译和手工安装命令供从源码构建时使用，安装 DEB 的用户可以跳过。
 
 ## Ubuntu 构建环境
 
@@ -143,6 +174,8 @@ Mac 和 iOS 根据屏幕最大刷新率选择默认帧率。帧率选项是上�
 - 当前面向已登录桌面，不含开机服务、锁屏解锁、睡眠唤醒、音频、文件传输或多人协作。
 
 ## 代码和复测
+
+先下载[源码](https://github.com/sontianye/LightDesk/archive/refs/tags/v0.4.1.zip)，在解压后的项目目录执行。Mac 本机构建需要 Xcode、Rust 1.89+、Python 3.9+ 和 Make，可用 `make run` 构建并启动应用。
 
 ```sh
 make build                # Rust 1.89+，依赖锁定在 Cargo.lock

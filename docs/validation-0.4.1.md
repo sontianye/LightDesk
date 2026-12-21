@@ -4,6 +4,19 @@
 
 Apple M3 Pro，macOS 15.7.3，Rust 1.93.1，Apple Silicon Release。性能数据取自解压后的精简包。本轮没有录屏，也没有向真实远程桌面发送输入。
 
+## GitHub 预览包验证
+
+预览包使用 [v0.4.1 的源码](https://github.com/sontianye/LightDesk/tree/v0.4.1)，打包工具与下载文档后续在主分支更新。[下载与校验值](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)
+
+| 附件 | 已验证 | 仍需验证 |
+| --- | --- | --- |
+| Mac 通用 DMG | 3,108,327 字节。只读挂载，检查双架构签名，在 M3 Pro 上分别以 ARM64 原生和 Rosetta x86_64 跑通 720p60 H.264 合成视频和指针测试 | Intel 真机、Developer ID 签名与 Apple 公证 |
+| Mac ARM64 tar.xz | 发布时重建为 1,023,720 字节，解包后与本次 ARM64 构建内容相同，签名校验通过 | 与下方性能测试时的压缩包大小略有差异 |
+| Ubuntu AMD64 与 ARM64 | [分别安装](https://github.com/sontianye/LightDesk/actions/runs/50740484421)在 22.04 与 24.04 上，验证命令行、GTK 启动和 Xvfb 测试 | 真实 Wayland 桌面和硬件编码 |
+| Windows x64 | [Windows Server 2022](https://github.com/sontianye/LightDesk/actions/runs/50740484421) 静默安装，检查快捷方式与程序散列，卸载后检查残留 | 未签名，未验证真机连接和解码 |
+| Android ARM64 | [构建](https://github.com/sontianye/LightDesk/actions/runs/50739874871)后本机签名，v2/v3 验签与 16 KB 对齐检查通过 | 真机安装、输入和解码 |
+| iOS / iPadOS 17+ | 检查 IPA 的应用目录、最低系统版本、手机与平板设备声明 | 无签名，不能直接安装，无真机结果 |
+
 ## 先看使用场景
 
 | 项目 | 本轮结果 | 测试范围 |

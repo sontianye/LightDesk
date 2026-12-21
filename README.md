@@ -4,26 +4,27 @@
 
 刚在终端编译完，想看看程序在开发机上跑起来的样子？LightDesk 沿用你的 SSH 密钥和跳板机，通过一条 SSH 连接传输画面和键鼠操作，无需额外开放端口。
 
-Apple Silicon 本机构建的 **tar.xz 压缩包约 0.98 MiB**，展开后 App 约 **2.56 MiB**。0.4.1 预览版仅发布源码。
-
-[**下载源码 ZIP**](https://github.com/sontianye/LightDesk/archive/refs/heads/main.zip) · [English](README.en.md) · [SSH 设置](docs/guide.md#mac-的-ssh-主机按钮) · [测试记录](docs/validation-0.4.1.md) · [Apache-2.0](LICENSE)
+[**下载 Mac 通用版 · 2.96 MiB**](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-macOS-universal.dmg) · [**全部平台**](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1) · [English](README.en.md) · [SSH 设置](docs/guide.md#mac-的-ssh-主机按钮) · [测试记录](docs/validation-0.4.1.md) · [Apache-2.0](LICENSE)
 
 ![操作示意。点 Mac 上已配置的 SSH 主机按钮，在原生窗口中打开 Ubuntu 桌面。](docs/press/ssh-desktop.gif)
 
-解压后在项目目录运行 `make run`，先试本机演示。
+## 下载 0.4.1 预览版
+
+| 平台 | 下载 | 如何开始 |
+| --- | --- | --- |
+| macOS 13+ | [通用 DMG](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-macOS-universal.dmg) · [Apple 芯片精简包 · 0.98 MiB](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-macOS-arm64.tar.xz) | 打开 DMG，把 LightDesk 拖入「应用程序」。仅本地签名，未公证，系统可能拦截 |
+| Ubuntu | [22.04+ AMD64](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/lightdesk_0.4.1_amd64.deb) · [24.04+ ARM64](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/lightdesk_0.4.1_arm64.deb) | [安装 DEB](docs/guide.md#安装-ubuntu-预览版)，可控制或共享。SSH 需为当前用户启用脚本 |
+| Windows x64 | [安装程序](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-Windows-x64-Setup.exe) · [便携 ZIP](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-Windows-x64.zip) | 安装后打开开始菜单，或解压运行 LightDesk.exe。未签名，需系统媒体组件 |
+| Android 8+ ARM64 | [已签名 APK](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-Android-arm64.apk) | 安装后粘贴被控端的 LD2 连接码 |
+| iPhone / iPad 17+ | [未签名 IPA](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1-iOS-unsigned.ipa) | 仅供开发者签名，无法直接安装。暂无 TestFlight |
+| 网页兼容版 | [单文件 HTML](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/LightDesk-0.4.1.html) | 保存后用桌面 Chromium 打开 |
+
+Windows 和移动端是控制端，尚未完成真机连接测试。下载前可查看[发布说明](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)和 [SHA-256 清单](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/SHA256SUMS-binaries.txt)。[从源码构建](docs/guide.md#代码和复测)仍然可用。
 
 ## 从本机演示到自己的开发机
 
-准备好 macOS 13+、Xcode、Rust 1.89+、Python 3.9+ 和 Make。习惯用 Git 的话，可以直接克隆项目并启动。
-
-```sh
-git clone --depth 1 https://github.com/sontianye/LightDesk.git
-cd LightDesk
-make run
-```
-
 1. **先试原生窗口。** 点菜单栏的显示器图标，选「在本机试用原生演示」。AppKit 窗口用 VideoToolbox 硬件解码，无需浏览器。演示画面在本机生成，无需第二台电脑、录屏或辅助功能权限。
-2. **配置一次 SSH。** 确认 Mac 能通过 SSH 非交互式登录，Ubuntu 用户已登录图形桌面。按[设置指南](docs/guide.md#mac-的-ssh-主机按钮)在 Ubuntu 安装依赖和两个脚本，在 Mac 添加已有的 SSH 主机别名。只用 SSH 时，Ubuntu 端无需编译 Rust。
+2. **配置一次 SSH。** 确认 Mac 能通过 SSH 非交互式登录，Ubuntu 用户已登录图形桌面。装好 Ubuntu 包后，按[设置指南](docs/guide.md#mac-的-ssh-主机按钮)创建一个链接，在 Mac 添加已有的 SSH 主机别名。
 3. **点主机名开始控制。** 重新打开 LightDesk，点主机按钮，建议先试 1080p60。X11 下选「Mac 输入」就能在本地用拼音选词，选「远端按键」则使用 Ubuntu 输入法。Wayland 需要现场授权。
 
 要同时看另一台机器的日志，按 **⌘N** 新建连接，**⌘W** 只关闭当前窗口。每个窗口独立设置画质。重复连接同一桌面仍会共享指针和剪贴板。

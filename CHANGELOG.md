@@ -2,6 +2,7 @@
 
 ## 0.4.1 · Preview
 
+- **[下载预览包](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)**　提供 Mac 通用 DMG、Ubuntu 双架构 DEB、Windows x64 安装与便携版、Android ARM64 签名 APK 和单文件网页。另有 iOS 未签名 IPA，仅供开发者签名。
 - **Mac 多窗口**　⌘N 新建连接，菜单栏切换窗口，⌘W 只关闭当前会话。窗口各自管理视频、输入和重连。失焦时释放输入，长按窗口快捷键不会重复开关。
 - **Ubuntu 中文输入**　通过 SSH 可切换远端按键与 Mac 输入法，多行文字用 ⌘↩ 提交。需要更新远端脚本并重新连接。详见[使用指南](docs/guide.md#在-ubuntu-上输入中文)。
 - **个人设置**　SSH 主机列表移出应用包，升级个人安装前请按[迁移步骤](docs/guide.md#mac-的-ssh-主机按钮)保留自己的配置。
