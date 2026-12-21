@@ -15,6 +15,31 @@
 
 在主机上停止共享才能撤销 LD2 连接码。SSH 快捷按钮会直接申请控制，信任范围取决于现有 SSH 账户。X11 的文字输入可能留下剪贴板历史。默认公网配对依赖公共测试服务。详见[授权、网络与输入说明](docs/guide.md)。
 
+## Code signing policy
+
+**Windows v0.4.1 is unsigned.** LightDesk has applied to [SignPath Foundation](https://signpath.org/) for free Windows code signing. You can check the [release files](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1) against the [SHA-256 list](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/SHA256SUMS-binaries.txt).
+
+- **Committer, reviewer and approver** — [@sontianye](https://github.com/sontianye) maintains LightDesk, reviews outside contributions and must manually approve each production signing request. Repository and signing accounts require multi-factor authentication.
+- **Scope** — Only the LightDesk Windows viewer, installer and uninstaller built from a public release tag qualify. Before approval, the maintainer checks the source revision, [packaging workflow](.github/workflows/packages.yml), artifact hashes and test results. Test signatures stay in CI.
+- **Attribution** — If approved, releases signed through the [Foundation’s program](https://signpath.org/terms) will carry this credit. “Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).”
+
+Read the [Windows privacy policy](#windows-privacy-policy) before connecting. Report unexpected signatures or modified downloads using the private reporting link above.
+
+## Windows privacy policy
+
+The Windows viewer has no LightDesk account, analytics or background sharing service. The installer adds the app, a Start menu shortcut and uninstall information for the current user. Installing or opening the viewer does not start a remote session.
+
+When you enter an LD2 invitation and select **连接** (Connect), the viewer contacts these services to find the host.
+
+- The [EMQX public broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker) carries encrypted pairing messages. The broker can observe addresses, topic identifiers, message sizes and timing. Other subscribers may see encrypted messages. [EMQ privacy policy](https://www.emqx.com/en/policy/privacy-policy)
+- STUN servers operated by [Cloudflare](https://www.cloudflare.com/privacypolicy/) and [Google](https://policies.google.com/privacy) can observe your public network address and port.
+
+Each provider controls its own logging and retention. The two devices exchange network addresses and connect directly over WebRTC. Desktop video goes to the viewer. Keyboard and pointer input can go to a host that allows control. The pairing and STUN services do not relay this desktop traffic.
+
+Select **断开** (Disconnect) to leave the session. Stop sharing on the host to revoke the invitation.
+
+Windows v0.4.1 未签名。安装或打开控制端不会发起远程连接。输入 LD2 连接码并点击「连接」后，配对和地址发现服务可见网络地址等信息。画面和键鼠数据在两台设备间直接传输。点击「断开」可退出当前会话。在被控端停止共享才能撤销连接码。
+
 ## Scope
 
 This is an experimental preview. There is no independent security audit or supported production release. Priorities for review include invitation handling, view-only enforcement, input reset on focus loss, worker framing, clipboard behavior and build artifacts. Never commit personal host lists, signing keys, access tokens or live session data.

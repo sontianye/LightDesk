@@ -21,6 +21,8 @@
 
 Windows 和移动端是控制端，尚未完成真机连接测试。下载前可查看[发布说明](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1)和 [SHA-256 清单](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/SHA256SUMS-binaries.txt)。[从源码构建](docs/guide.md#代码和复测)仍然可用。
 
+[Code signing policy](SECURITY.md#code-signing-policy)（代码签名政策） · [Windows 隐私说明](SECURITY.md#windows-privacy-policy)
+
 ## 从本机演示到自己的开发机
 
 1. **先试原生窗口。** 点菜单栏的显示器图标，选「在本机试用原生演示」。AppKit 窗口用 VideoToolbox 硬件解码，无需浏览器。演示画面在本机生成，无需第二台电脑、录屏或辅助功能权限。

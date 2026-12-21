@@ -21,6 +21,8 @@ You built the app over SSH. Now see it running on the same machine. LightDesk se
 
 Windows and mobile builds are viewers awaiting end-to-end device tests. [Release notes](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1) · [SHA-256 checksums](https://github.com/sontianye/LightDesk/releases/download/v0.4.1/SHA256SUMS-binaries.txt) · [Source ZIP](https://github.com/sontianye/LightDesk/archive/refs/tags/v0.4.1.zip)
 
+[Code signing policy](SECURITY.md#code-signing-policy) · [Windows privacy policy](SECURITY.md#windows-privacy-policy)
+
 ## From a local demo to your own machine
 
 1. **Try the native viewer.** Click the display icon in the menu bar and choose **在本机试用原生演示** (local demo). Scroll in an AppKit window with VideoToolbox hardware decoding. The demo needs no second machine, browser, screen recording or accessibility permission. The Mac UI is in Chinese.
