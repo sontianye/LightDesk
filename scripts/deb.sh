@@ -3,8 +3,9 @@
 set -euo pipefail
 version=$(sed -n 's/^version = "\([0-9.]*\)"$/\1/p' Cargo.toml)
 arch=$(dpkg --print-architecture)
-root=$(mktemp -d)
-trap 'rm -rf "$root"' EXIT
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+root="$work/debian/lightdesk"
 lib="$root/usr/lib/lightdesk"
 share="$root/usr/share"
 mkdir -p "$root"/{DEBIAN,usr/bin} "$lib" "$share"/{applications,pixmaps,doc/lightdesk}
@@ -15,6 +16,9 @@ ln -s ../lib/lightdesk/viewer.py "$root/usr/bin/lightdesk-viewer"
 install -m 644 native/ios/Icon180.png "$share/pixmaps/lightdesk.png"
 install -m 644 LICENSE "$share/doc/lightdesk/copyright"
 install -m 644 NOTICE "$share/doc/lightdesk/"
+target=$(rustc -vV | sed -n 's/^host: //p')
+python3 scripts/notices.py "$target"
+gzip -n -9 -c "dist/notices/$target.txt" > "$share/doc/lightdesk/dependencies.txt.gz"
 cat > "$share/applications/lightdesk.desktop" <<'EOF'
 [Desktop Entry]
 Name=LightDesk
@@ -25,9 +29,8 @@ Categories=Network;RemoteAccess;
 Terminal=false
 EOF
 
-mkdir "$root/debian"
-printf 'Source: lightdesk\n\nPackage: lightdesk\nArchitecture: any\n' > "$root/debian/control"
-deps=$(cd "$root" && dpkg-shlibdeps -O usr/lib/lightdesk/lightdesk)
+printf 'Source: lightdesk\n\nPackage: lightdesk\nArchitecture: any\n' > "$work/debian/control"
+deps=$(cd "$work" && dpkg-shlibdeps -O debian/lightdesk/usr/lib/lightdesk/lightdesk)
 cat > "$root/DEBIAN/control" <<EOF
 Package: lightdesk
 Version: $version
@@ -44,7 +47,5 @@ Recommends: gstreamer1.0-pipewire, xdg-desktop-portal
 Description: LightDesk remote desktop viewer and host
  Includes the GTK viewer, command-line host and optional SSH worker.
 EOF
-unlink "$root/debian/control"
-rmdir "$root/debian"
 mkdir -p dist
 dpkg-deb --root-owner-group --build "$root" "dist/lightdesk_${version}_${arch}.deb"
