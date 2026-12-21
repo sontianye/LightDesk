@@ -2,6 +2,8 @@
 
 [LightDesk 0.4.1](https://github.com/sontianye/LightDesk/releases/tag/v0.4.1) 提供 Apache-2.0 源码和预编译预览包。下列检查用于维护者复核后续版本。每次仅发布本次明确选中的文件。
 
+正式发行见[签名、公证和 TestFlight](signing.md)。
+
 ## 从标签打包
 
 在 [Build preview packages](https://github.com/sontianye/LightDesk/actions/workflows/packages.yml) 选择主分支，手动输入已发布的标签。工作流从该标签读取应用源码，从主分支读取打包脚本。作业只有仓库读取权限，产物保留五天，不会自动发布。

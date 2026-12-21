@@ -24,7 +24,7 @@ SOURCE = IOS + [
     "native/windows/*.h", "native/android/*.c", "native/android/*.java", "native/android/AndroidManifest.xml",
     "tests/*.swift", "tests/*.py", "tests/*.cjs", "scripts/*.py", "scripts/*.sh", "scripts/Icon.swift",
     "scripts/*.nsi", "scripts/*.ps1",
-    "docs/guide.md", "docs/validation*.md", "docs/benchmarks.md", "docs/release.md", "docs/launch.md",
+    "docs/guide.md", "docs/validation*.md", "docs/benchmarks.md", "docs/release.md", "docs/signing.md", "docs/launch.md",
     "docs/dependencies.md", "docs/*-v[0-9]*.jsonl", "docs/playback.jsonl", "docs/run-*.csv", "docs/CodecProbe.swift",
     "docs/desktop.png", "docs/direct.png", "docs/phone.png", "docs/mobile-*.png", "docs/press/*.svg",
     "docs/press/ssh-desktop.gif",
